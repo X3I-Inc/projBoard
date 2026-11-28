@@ -74,7 +74,7 @@ textarea:focus{outline:3px solid var(--accentSoft);border-color:var(--accent)}
 .pick{display:flex;gap:12px;padding:14px 16px;cursor:pointer;align-items:flex-start}
 .pick input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
 pre.json{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px;margin:0;overflow:auto;max-height:640px;color:var(--text)}
-@media (max-width:860px){nav.side{display:none}main.view{padding:28px 20px 80px}.tl-row{grid-template-columns:180px 1fr}}
+@media (max-width:860px){main.view{padding:28px 20px 80px}.tl-row{grid-template-columns:180px 1fr}}
 /* Added for the real viewer (not in the mockup). */
 [hidden]{display:none!important}
 .pb button.nav{color:var(--text)}
@@ -97,3 +97,21 @@ button.btn:not(:disabled):active,button.chip:active{transform:scale(.97)}
 .pb.still,.pb.still *{transition:none!important}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s;animation-timing-function:ease-out}
 @media (prefers-reduced-motion:reduce){.pb *,.pb *::before,.pb *::after{transition:none!important;animation:none!important}}
+.tour-again-short{display:none}
+/* Narrow screens: the sidebar becomes a top bar with the project switcher, dark mode and the tour. */
+@media (max-width:860px){.app{flex-direction:column}nav.side{position:sticky;top:0;height:auto;flex:none;flex-direction:row;align-items:center;gap:8px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}
+nav.side .side-logo,nav.side .side-setup,nav.side .side-status,nav.side .side-main>a.nav{display:none!important}
+nav.side .side-main{flex:1;min-width:0}.sw>summary{margin-bottom:0}.sw .menu{width:min(280px,calc(100vw - 24px))}
+nav.side .side-foot{margin-top:0!important;flex-direction:row!important;align-items:center;gap:4px!important}nav.side #dark{width:auto}
+#dark-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tour-again-long{display:none}.tour-again-short{display:inline}}
+/* First-run tour: a dimmed page with a ring round one thing, and a card that explains it. */
+.tour{position:fixed;inset:0;z-index:40}
+.tour.no-target{background:rgba(0,0,0,0.45)}
+.tour-ring{position:fixed;border-radius:12px;box-shadow:0 0 0 3px var(--accent),0 0 0 200vmax rgba(0,0,0,0.45);pointer-events:none;transition:top .2s,left .2s,width .2s,height .2s}
+.tour.no-target .tour-ring{display:none}
+.pb.dark .tour.no-target{background:rgba(0,0,0,0.6)}.pb.dark .tour-ring{box-shadow:0 0 0 3px var(--accentText),0 0 0 200vmax rgba(0,0,0,0.6)}
+.tour-card{position:fixed;z-index:41;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:18px 20px;border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--line2),0 18px 48px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion:reduce){.tour-ring{transition:none}}
+/* Narrow screens: the structure map gets the full width, its details go below. */
+@media (max-width:700px){.st-grid{grid-template-columns:minmax(0,1fr)!important}}

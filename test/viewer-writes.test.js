@@ -264,3 +264,73 @@ test('view: map positions, folded phases and dark mode are saved apart from the 
   r = await v.post('/api/view', [1, 2]);
   assert.equal(r.status, 400);
 });
+
+test('tour: seen once per install, saved in the ProjBoard home, not per project', async () => {
+  const before = process.env.PROJBOARD_HOME;
+  process.env.PROJBOARD_HOME = tmpDir('projboard-tourhome-');
+  try {
+    const one = fixture();
+    const two = fixture();
+    const v1 = await viewer(one.repo);
+    const v2 = await viewer(two.repo);
+    assert.deepEqual((await v1.state()).tour, { seen: false });
+    assert.deepEqual((await v2.state()).tour, { seen: false });
+
+    // Refused without the token, from another page, or without JSON: still not seen.
+    for (const [headers, status] of [
+      [{ 'X-ProjBoard-Token': 'wrong' }, 403],
+      [{ Origin: 'http://evil.example' }, 403],
+      [{ Host: `evil.example:${v1.port}` }, 403],
+      [{ 'Content-Type': 'text/plain' }, 415],
+    ]) {
+      assert.equal((await v1.post('/api/tour', { seen: true }, headers)).status, status, JSON.stringify(headers));
+    }
+    assert.equal((await request(v1.port, 'GET', `/api/tour?t=${v1.token}`)).status, 404, 'no write by GET');
+    assert.equal(fs.existsSync(path.join(process.env.PROJBOARD_HOME, 'tour.json')), false);
+
+    const r = await v1.post('/api/tour', { seen: true });
+    assert.equal(r.status, 200, r.body);
+    assert.ok(fs.existsSync(path.join(process.env.PROJBOARD_HOME, 'tour.json')));
+    assert.deepEqual((await v1.state()).tour, { seen: true });
+    // Another project's board doesn't show it again.
+    assert.deepEqual((await v2.state()).tour, { seen: true });
+    assert.equal(fs.existsSync(path.join(one.repo, '.git', 'projboard', 'tour.json')), false, 'not in the project');
+
+    // A broken file reads as not seen rather than failing the page.
+    fs.writeFileSync(path.join(process.env.PROJBOARD_HOME, 'tour.json'), '{nope');
+    assert.deepEqual((await v1.state()).tour, { seen: false });
+  } finally {
+    process.env.PROJBOARD_HOME = before;
+  }
+});
+
+test('the page has the tour box and the "Show the tour again" link', async () => {
+  const { repo } = fixture();
+  const v = await viewer(repo);
+  const html = (await request(v.port, 'GET', `/?t=${v.token}`)).body;
+  assert.match(html, /id="tour" hidden/);
+  assert.match(html, /data-act="tourstart"[^>]*>.*Show the tour again/);
+});
+
+test('CSP: only the page\'s own scripts run, with a fresh nonce each load', async () => {
+  const { repo } = fixture();
+  const v = await viewer(repo);
+  const get = () => new Promise((resolve, reject) => {
+    http.get({ host: '127.0.0.1', port: v.port, path: `/?t=${v.token}` }, (res) => {
+      let body = '';
+      res.on('data', (d) => { body += d; });
+      res.on('end', () => resolve({ csp: res.headers['content-security-policy'], body }));
+    }).on('error', reject);
+  });
+  const a = await get();
+  const b = await get();
+  const nonce = /script-src 'nonce-([^']+)'/.exec(a.csp)[1];
+  assert.doesNotMatch(/script-src [^;]*/.exec(a.csp)[0], /unsafe-inline/);
+  const tags = a.body.match(/<script[^>]*>/g);
+  assert.equal(tags.length, 3);
+  for (const t of tags) assert.equal(t, `<script nonce="${nonce}">`);
+  assert.notEqual(/nonce-([^']+)/.exec(b.csp)[1], nonce);
+  // JSON answers allow no scripts at all.
+  const api = await new Promise((resolve) => http.get({ host: '127.0.0.1', port: v.port, path: `/api/state?t=${v.token}` }, (res) => { res.resume(); resolve(res.headers['content-security-policy']); }));
+  assert.match(api, /script-src 'none'/);
+});

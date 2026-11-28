@@ -165,6 +165,7 @@ If the pilot shows the agent often forgets `projboard done`, guessing done from 
 - Each launch makes a random token that's part of the URL it opens. Every write must carry the token, and the server checks the Host and Origin headers, so another website or another machine can't post fake answers.
 - The page re-reads the board every few seconds, so it shows what the sessions are doing now.
 - The viewer's writes all go through the same locked helper code: answer an existing open question (and undo it before a session picks it up), Got it (moves `seen.json`), confirm a guessed date or structure connection, save the reviewed first-run map, and switch to another project's viewer. Each needs the token in a header, the page's Host and Origin, and a JSON body. If the question was changed or closed in the meantime, the answer is refused with "This question changed, reload", and the typed text is kept. (Changed 2026-11-28 from "only one write", so the founder can confirm dates and review the map on the page.)
+- First-run tour (added 2026-11-29, v0.2.3): the first time the founder opens any board, a six-step tour points at What Claude mapped (first when a map is waiting), Decisions, Since you last looked, the Timeline, Structure, and the project switcher with dark mode. It shows once per install: the flag is `~/.projboard/tour.json` (not browser storage, which changes with the viewer's port), marked through `/api/tour` with the same token, Host and Origin checks. "Show the tour again" in the sidebar replays it.
 
 ### Setting up each project
 

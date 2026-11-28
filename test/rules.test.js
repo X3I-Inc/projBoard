@@ -121,3 +121,12 @@ test('init in a worktree names the project after the main checkout', () => {
     fs.rmSync(wt, { recursive: true, force: true });
   }
 });
+
+test('a command that needs a task ID says so, and --version prints the version', () => {
+  for (const cmd of ['start', 'done', 'ask', 'answer', 'edit', 'remove']) {
+    assert.throws(() => run([cmd]), /Give a task ID, like `projboard \w+ T-k3f9`/, cmd);
+  }
+  const v = require('../package.json').version;
+  assert.equal(run(['--version']), `projboard ${v}\n`);
+  assert.equal(run(['version']), `projboard ${v}\n`);
+});

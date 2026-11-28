@@ -58,6 +58,7 @@ test('no live board but a saved copy: sync imports it', () => {
   const clone = path.join(tmpDir('projboard-clone-'), 'c');
   git(repo, ['clone', '-q', repo, clone]);
   assert.equal(fs.existsSync(boardFile(clone)), false);
+  assert.match(ok(cli(clone, ['status'])).stdout, /saved in \.board\/board\.json but not loaded yet\. Run `projboard sync`/);
   const r = ok(cli(clone, ['sync']));
   assert.match(r.stdout, /Imported the board from \.board\/board\.json/);
   assert.equal(readBoardJson(clone).tasks[0].id, id);

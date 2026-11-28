@@ -4,7 +4,7 @@ A project board for solo founders who build with Claude Code.
 
 Claude keeps the board up to date while it works. Open it any time to see, in a few seconds, where the project stands: what's done, what's next, and what Claude is waiting on you for.
 
-> **Status: v0.2.2.** All of v1 is built. See [What's in v1](#whats-in-v1).
+> **Status: v0.2.3.** All of v1 is built. See [What's in v1](#whats-in-v1).
 
 ## How it works
 
@@ -60,7 +60,7 @@ Running it again is safe: it never overwrites the board, and it only replaces th
 
 ## See the board
 
-Ask Claude to "open the board" (or type `/projboard open`). The page opens in your browser, only reachable from your own computer, and updates by itself while Claude works.
+Ask Claude to "open the board" (or type `/projboard open`). The page opens in your browser, only reachable from your own computer, and updates by itself while Claude works. The first time, a short tour shows you around; **Show the tour again** in the sidebar replays it.
 
 - **Overview**: a one-line summary, **Since you last looked** (what changed since you last clicked **Got it**), progress, what's waiting on you, the launch date, the current phase, every task and every phase.
 - **Decisions**: answer Claude's questions (with quick replies), undo an answer Claude hasn't picked up yet, and read the log of everything decided.
@@ -68,7 +68,7 @@ Ask Claude to "open the board" (or type `/projboard open`). The page opens in yo
 - **Structure**: the parts of your project, how they connect, and the tasks for each part.
 - **What Claude mapped**, **board.json**, a task page for each task, and a project switcher for every project you've set up.
 
-It's light by default, with a dark mode switch at the bottom of the sidebar. If Claude changes a question while you're typing an answer, the page refuses the save and keeps your text.
+It's light by default, with a dark mode switch at the bottom of the sidebar (top right on a narrow window). If Claude changes a question while you're typing an answer, the page refuses the save and keeps your text.
 
 Or ask Claude to "show the board" for a summary in chat.
 
@@ -97,6 +97,7 @@ You rarely need these yourself, because Claude runs them by following the rules.
 | `projboard snapshot` | Rewrite `.board/board.json` from the live board (after a merge conflict) |
 | `projboard open` | Show the board in the browser |
 | `projboard uninstall [--delete-board]` | Remove ProjBoard from this project |
+| `projboard --version` | Print the installed version |
 
 ## What's in v1
 
@@ -131,7 +132,7 @@ If you installed in the terminal:
 claude plugin uninstall projboard@projboard
 ```
 
-Removing the plugin doesn't clean up projects, so run `/projboard uninstall` in them first.
+Removing the plugin doesn't clean up projects, so run `/projboard uninstall` in them first. ProjBoard also keeps a small `~/.projboard` folder (your project list and whether you've seen the tour); delete it if you want nothing left behind.
 
 ## Development
 

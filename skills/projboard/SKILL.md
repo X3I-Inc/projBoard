@@ -126,7 +126,8 @@ Tell the founder, in about these words:
 
 > I mapped the project. The board opened on "What Claude mapped": tick the
 > guesses that look right, edit or drop anything that's off, then click
-> **Save board**. Tell me when it's saved.
+> **Save board**. The first time, a short tour shows you around. Tell me
+> when it's saved.
 
 Show the link `open` printed, in case the browser didn't open. When the
 founder says it's saved, run `projboard status` and go to **5. Wrap up**. If

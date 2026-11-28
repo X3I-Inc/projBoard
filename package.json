@@ -1,6 +1,6 @@
 {
   "name": "projboard",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "A project board for solo founders and their AI, kept current by Claude Code.",
   "private": true,
   "bin": {

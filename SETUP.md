@@ -42,4 +42,4 @@ If the user asks to uninstall ProjBoard:
 2. Remove the `projboard` entry from `extraKnownMarketplaces` and the `projboard@projboard` entry from `enabledPlugins` in `~/.claude/settings.json`. Leave everything else as it is, and check that the file is still valid JSON.
 3. Tell the user, in about these words:
 
-> ProjBoard is off. In any other project you set up, type `/projboard uninstall` first next time, or remove the block between the `projboard:start` and `projboard:end` markers in its `CLAUDE.md` by hand. Each project's board stays in `.git/projboard/` and `.board/` until you delete it.
+> ProjBoard is off. In any other project you set up, type `/projboard uninstall` first next time, or remove the block between the `projboard:start` and `projboard:end` markers in its `CLAUDE.md` by hand. Each project's board stays in `.git/projboard/` and `.board/` until you delete it. The `~/.projboard` folder (project list, tour) can be deleted too.

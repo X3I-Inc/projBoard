@@ -275,3 +275,45 @@ test('animated elements carry a stable key (data-ak) so a redraw can ease them',
     assert.equal(new Set(keys).size, keys.length);
   }
 });
+
+test('tour: six steps with plain words; a waiting map goes first', () => {
+  const s = S(board());
+  const steps = PB.tourSteps(s);
+  assert.deepEqual(steps.map((x) => x.key), ['since', 'decisions', 'timeline', 'structure', 'mapped', 'side']);
+  for (const st of steps) {
+    assert.ok(st.title && st.body && st.at.length, st.key);
+    assert.ok(!st.view || PB.VIEWS[st.view], `${st.key} opens a real view`);
+  }
+  assert.match(steps.find((x) => x.key === 'mapped').body, /Dashed orange means a guess.*tick what’s right, edit or drop what’s wrong.*disagree/);
+
+  const waiting = PB.tourSteps({ ...s, proposal: { tasks: [], phases: [] } });
+  assert.equal(waiting[0].key, 'mapped');
+  assert.equal(waiting.length, 6);
+  assert.match(waiting[0].title, /first map/);
+  assert.match(waiting[0].body, /It’s a guess/);
+});
+
+test('tour card: step count, Back only after the first, Done on the last, escaped', () => {
+  const s = S(board());
+  const first = PB.tourCard(s, 0);
+  assert.match(first, /role="dialog"/);
+  assert.match(first, /aria-modal="true"/);
+  assert.match(first, /1 of 6/);
+  assert.match(first, /Since you last looked/);
+  assert.match(first, /data-act="tournext"[^>]*>Next</);
+  assert.match(first, /data-act="tourskip"[^>]*>Skip tour</);
+  assert.ok(!/tourback/.test(first), 'no Back on the first step');
+
+  const mid = PB.tourCard(s, 2);
+  assert.match(mid, /3 of 6/);
+  assert.match(mid, /data-act="tourback"/);
+
+  const last = PB.tourCard(s, 5);
+  assert.match(last, /6 of 6/);
+  assert.match(last, /data-act="tournext"[^>]*>Done</);
+  assert.match(last, />Close</);
+  // Out of range clamps to a real step.
+  assert.match(PB.tourCard(s, 99), /6 of 6/);
+  assert.match(PB.tourCard(s, -3), /1 of 6/);
+  assert.ok(!/<script/i.test(PB.tourCard(s, 1)));
+});
