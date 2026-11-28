@@ -19,8 +19,14 @@ function tmpDir(prefix = 'projboard-') {
   return dir;
 }
 
+// Never touch the real ~/.projboard from tests.
+const PB_HOME = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'projboard-home-')));
+tmpDirs.push(PB_HOME);
+process.env.PROJBOARD_HOME = PB_HOME;
+
 const GIT_ENV = {
   ...process.env,
+  PROJBOARD_HOME: PB_HOME,
   GIT_CONFIG_GLOBAL: '/dev/null',
   GIT_CONFIG_SYSTEM: '/dev/null',
   GIT_AUTHOR_NAME: 'Test',
@@ -93,5 +99,5 @@ function addedId(stdout) {
 }
 
 module.exports = {
-  ROOT, BIN, GIT_ENV, tmpDir, git, makeRepo, commit, cli, cliAsync, boardFile, readBoardJson, addedId,
+  ROOT, BIN, GIT_ENV, PB_HOME, tmpDir, git, makeRepo, commit, cli, cliAsync, boardFile, readBoardJson, addedId,
 };
