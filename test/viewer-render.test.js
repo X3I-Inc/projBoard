@@ -371,3 +371,17 @@ test('overview tasks: the board folds, and long columns show 4 cards until opene
   assert.match(html, /aria-expanded="false"/);
   assert.doesNotMatch(html, /class="cols"/);
 });
+
+test('overview tasks: each column folds to a slim strip with its name and count', () => {
+  const b = board();
+  let html = PB.vOverview(S(b));
+  assert.match(html, /data-act="colfold" data-id="backlog" aria-expanded="true"/);
+  assert.match(html, /data-act="colfold" data-id="done" aria-expanded="true"/);
+  html = PB.vOverview(S(b, { fold: { '@col-done': true } }));
+  const done = html.slice(html.indexOf('data-flip="col:done"') - 40, html.indexOf('data-flip="col:done"') + 600);
+  assert.match(done, /class="col shut"/);
+  assert.match(done, /aria-expanded="false"/);
+  assert.match(done, /class="col-name">Done</);
+  assert.doesNotMatch(done, /class="tcard"/, 'a folded column shows no cards');
+  assert.match(html, /data-flip="col:backlog"[\s\S]*class="tcard"/, 'other columns keep their cards');
+});

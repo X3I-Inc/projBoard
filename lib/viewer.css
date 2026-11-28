@@ -39,8 +39,16 @@ button.ghost{background:transparent;color:var(--accentText);padding:0 8px;min-he
 button.ghost:hover{background:var(--accentSoft);box-shadow:none}
 button.chip{font-family:inherit;font-size:13px;border-radius:15px;padding:0 12px;min-height:30px;border:1px solid var(--line2);background:var(--surface);color:var(--text);cursor:pointer}
 button.chip:hover{border-color:var(--accent)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr));gap:12px;align-items:start}
-.col{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--graySoft)}
+.cols{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.col{flex:1 1 176px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--graySoft)}
+.col.shut{flex:0 0 46px;padding:10px 4px;align-self:stretch;min-height:120px;overflow:hidden}
+.col-head{display:flex;align-items:center;gap:8px;padding:4px 4px 2px;border:0;background:none;font:inherit;color:var(--text);cursor:pointer;text-align:left;width:100%;border-radius:8px}
+.col-head:hover{background:var(--line)}
+.col-head .col-name{font-size:13px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-head .chev{display:inline-block;width:10px;color:var(--text2);font-size:9px;transition:transform .16s ease-out}
+.col-head[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.col.shut .col-head{flex-direction:column;align-items:center;gap:10px;padding:6px 0;height:100%}
+.col.shut .col-name{writing-mode:vertical-rl;flex:none;overflow:visible}
 .tcard{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--surface);box-shadow:var(--shadow);color:var(--text)!important;cursor:pointer}
 .tcard:hover{text-decoration:none!important;box-shadow:0 0 0 1px var(--line2),0 6px 20px rgba(0,0,0,0.07)}
 .av{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700}
