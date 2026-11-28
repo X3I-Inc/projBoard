@@ -75,3 +75,4 @@ pre.json{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 @media (max-width:860px){.topnav{display:flex;flex-wrap:wrap;gap:4px;margin:0 auto 16px;max-width:1040px}.topnav .nav{width:auto}}
 .pick .edit input,.pick .edit select{width:auto;height:auto;margin:0;accent-color:auto}
 .theme{margin-left:auto}
+.sw .menu .nav{box-sizing:border-box}

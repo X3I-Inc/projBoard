@@ -31,7 +31,7 @@ const S = (b, extra = {}) => ({ board: b, seen: null, proposal: null, projects: 
 test('overview: summary, first look, progress, cards, columns and phases', () => {
   const html = PB.vOverview(S(board()));
   assert.match(html, /<h1>Wrentide<\/h1>/);
-  assert.match(html, /Mac foundation is under way\. Claude is working on Menu bar, and 1 question is waiting on you\./);
+  assert.match(html, /Mac foundation is under way\. Claude starts Part 1 next, and 1 question is waiting on you\./);
   assert.match(html, /First look\. This is the current picture/);
   assert.match(html, /data-act="gotit"/);
   assert.match(html, /1 of 5 tasks done/, 'removed task not counted');
@@ -155,6 +155,7 @@ test('task detail, mapped, empty, board.json views', () => {
   assert.match(PB.render(S(empty)), /No board yet/);
   assert.equal(PB.title(S(empty)), 'No board yet');
   assert.match(PB.vEmpty(S(b), { name: 'Side API', root: '/code/side-api' }), /\/code\/side-api/);
+  assert.match(PB.vEmpty({ ...S(b), home: '/Users/me' }, { name: 'Side API', root: '/Users/me/Code/side-api' }), /~\/Code\/side-api/);
   assert.match(PB.vFile(S(b)), /&quot;project&quot;: &quot;Wrentide&quot;/);
 });
 

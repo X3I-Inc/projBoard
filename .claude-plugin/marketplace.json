@@ -1,6 +1,7 @@
 {
   "name": "projboard",
   "owner": { "name": "X3I-Inc" },
+  "metadata": { "description": "ProjBoard: a project board kept current by Claude Code." },
   "plugins": [
     {
       "name": "projboard",
