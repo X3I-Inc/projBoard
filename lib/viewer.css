@@ -6,7 +6,7 @@ body{margin:0}
 :focus-visible{outline:3px solid rgba(0,113,227,0.55);outline-offset:2px}
 .app{min-height:100vh;background:var(--bg);display:flex;align-items:stretch}
 nav.side{position:sticky;top:0;height:100vh;z-index:5;flex:0 0 236px;box-sizing:border-box;padding:20px 12px;background:var(--side);backdrop-filter:blur(24px) saturate(180%);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
-.nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;color:var(--text)!important;font-size:14px;cursor:pointer;border:0;background:none;font-family:inherit;width:100%;text-align:left}
+.nav{box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;color:var(--text)!important;font-size:14px;cursor:pointer;border:0;background:none;font-family:inherit;width:100%;text-align:left}
 .nav:hover{background:var(--sel);text-decoration:none!important}
 .nav.on{background:var(--sel);font-weight:600}
 .nav svg{flex:none}
@@ -75,4 +75,3 @@ pre.json{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 @media (max-width:860px){.topnav{display:flex;flex-wrap:wrap;gap:4px;margin:0 auto 16px;max-width:1040px}.topnav .nav{width:auto}}
 .pick .edit input,.pick .edit select{width:auto;height:auto;margin:0;accent-color:auto}
 .theme{margin-left:auto}
-.sw .menu .nav{box-sizing:border-box}
