@@ -2,6 +2,7 @@
   "name": "projboard",
   "version": "0.2.3",
   "description": "A project board for solo founders and their AI, kept current by Claude Code.",
+  "license": "MIT",
   "private": true,
   "bin": {
     "projboard": "bin/projboard"

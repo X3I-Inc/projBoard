@@ -6,6 +6,8 @@ Claude keeps the board up to date while it works. Open it any time to see, in a 
 
 > **Status: v0.2.3.** All of v1 is built. See [What's in v1](#whats-in-v1).
 
+![The ProjBoard overview: what changed since you last looked, progress, what's waiting on you and the launch date](docs/images/overview.png)
+
 ## How it works
 
 - **One board per project.** It lives in the project's own `.git` folder, so every Claude session on that project sees the same board, even sessions running in separate worktrees. Boards from different projects never mix.
@@ -67,6 +69,12 @@ Ask Claude to "open the board" (or type `/projboard open`). The page opens in yo
 - **Timeline**: phases, tasks and the launch on one timeline. Claude's guessed dates are marked; **Confirm** them one by one or all at once.
 - **Structure**: the parts of your project, how they connect, and the tasks for each part.
 - **What Claude mapped**, **board.json**, a task page for each task, and a project switcher for every project you've set up.
+
+| Timeline | Structure |
+|---|---|
+| ![Timeline with phases, tasks and Claude's guessed dates to confirm](docs/images/timeline.png) | ![Structure map of a project's parts and how they connect](docs/images/structure.png) |
+
+*Screenshots use a made-up example project.*
 
 It's light by default, with a dark mode switch at the bottom of the sidebar (top right on a narrow window). If Claude changes a question while you're typing an answer, the page refuses the save and keeps your text.
 
@@ -141,3 +149,7 @@ npm test
 ```
 
 The design is in [docs/designs/projboard-v1.md](docs/designs/projboard-v1.md), and the interactive mockup the board page is built from is [docs/designs/projboard-v1-mockup.html](docs/designs/projboard-v1-mockup.html).
+
+## License
+
+[MIT](LICENSE)
