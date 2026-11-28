@@ -41,7 +41,8 @@ button.chip{font-family:inherit;font-size:13px;border-radius:15px;padding:0 12px
 button.chip:hover{border-color:var(--accent)}
 .cols{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
 .col{flex:1 1 176px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--graySoft)}
-.col.shut{overflow:hidden}
+.col.shut{overflow:hidden;padding:0}
+.col.shut .col-head{padding:14px 14px 12px;border-radius:14px}
 .col-head{display:flex;align-items:center;gap:8px;padding:4px 4px 2px;border:0;background:none;font:inherit;color:var(--text);cursor:pointer;text-align:left;width:100%;border-radius:8px}
 .col-head:hover{background:var(--line)}
 .col-head .col-name{font-size:13px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
