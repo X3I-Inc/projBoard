@@ -13,10 +13,11 @@ function sessionStart(input) {
   try {
     const result = sync(cwdOf(input));
     if (result.noBoard) return ''; // ProjBoard isn't set up in this project.
+    const imported = result.imported ? 'Imported the board from .board/board.json (no live board yet).\n' : '';
     const extra = result.added.length
       ? `${result.added.length} new commit(s) are listed under Other work.\n`
       : '';
-    return `${summary(result.board)}${extra}`;
+    return `${imported}${summary(result.board)}${extra}`;
   } catch (err) {
     if (err instanceof NotGitRepoError) return '';
     return `ProjBoard: couldn't sync the board (${err.message}). Run \`projboard sync\` yourself.\n`;
