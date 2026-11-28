@@ -4,7 +4,7 @@ A project board for solo founders who build with Claude Code.
 
 Claude keeps the board up to date while it works. Open it any time to see, in a few seconds, where the project stands: what's done, what's next, and what Claude is waiting on you for.
 
-> **Status: v0.2.3.** All of v1 is built. See [What's in v1](#whats-in-v1).
+> **Status: v0.2.4.** All of v1 is built. See [What's in v1](#whats-in-v1).
 
 ![The ProjBoard overview: what changed since you last looked, progress, what's waiting on you and the launch date](docs/images/overview.png)
 
@@ -68,7 +68,8 @@ Ask Claude to "open the board" (or type `/projboard open`). The page opens in yo
 - **Decisions**: answer Claude's questions (with quick replies), undo an answer Claude hasn't picked up yet, and read the log of everything decided.
 - **Timeline**: phases, tasks and the launch on one timeline. Claude's guessed dates are marked; **Confirm** them one by one or all at once.
 - **Structure**: the parts of your project, how they connect, and the tasks for each part.
-- **What Claude mapped**, **board.json**, a task page for each task, and a project switcher for every project you've set up.
+- **What Claude mapped**: what Claude read and mapped, and every guess still waiting for you (dates and connections), each with Claude's reason and a **Confirm** button. A number on it in the sidebar shows how many are open.
+- **board.json**, a task page for each task, and a project switcher for every project you've set up.
 
 | Timeline | Structure |
 |---|---|

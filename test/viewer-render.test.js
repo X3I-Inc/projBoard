@@ -150,7 +150,7 @@ test('task detail, mapped, empty, board.json views', () => {
   assert.match(PB.vTask(S(b, { task: 'T-zzzz' })), /no task T-zzzz/);
   assert.match(PB.vMapped(S(b)), /hasn’t mapped Wrentide/);
   b.mappedAt = '2026-11-28T10:00:00Z';
-  assert.match(PB.vMapped(S(b)), /Your board is ready/);
+  assert.match(PB.vMapped(S(b)), /3 guesses still need you/);
   const empty = { project: 'Side API', tasks: [], otherWork: [] };
   assert.match(PB.render(S(empty)), /No board yet/);
   assert.equal(PB.title(S(empty)), 'No board yet');
@@ -316,4 +316,38 @@ test('tour card: step count, Back only after the first, Done on the last, escape
   assert.match(PB.tourCard(s, 99), /6 of 6/);
   assert.match(PB.tourCard(s, -3), /1 of 6/);
   assert.ok(!/<script/i.test(PB.tourCard(s, 1)));
+});
+
+test('what Claude mapped: a badge and a list while guesses are open, ready only when none are left', () => {
+  const b = board();
+  b.mappedAt = '2026-11-28T10:00:00Z';
+  b.structure = {
+    parts: [{ id: 'mac', name: 'Mac app' }, { id: 'sync', name: 'Sync' }],
+    connections: [{ id: 'c1', from: 'mac', verb: 'talks to', to: 'sync', guessed: true, why: 'Saw sync calls' }],
+  };
+  // launch + 1 phase + 1 task date + 1 connection
+  assert.equal(PB.mappedBadge(S(b)), 4);
+  const html = PB.vMapped(S(b));
+  assert.match(html, /4 guesses still need you/);
+  assert.match(html, /data-act="confirmeverything"/);
+  assert.match(html, /data-act="confirm" data-kind="launch"/);
+  assert.match(html, /data-act="confirm" data-kind="phase" data-id="Mac platform"/);
+  assert.match(html, /data-act="confirm" data-kind="task" data-id="T-aaa4"/);
+  assert.match(html, /Mac app talks to Sync[\s\S]*Saw sync calls[\s\S]*data-act="confirmconn" data-id="c1"/);
+  assert.match(html, /Issue #41/, "Claude's reason is shown");
+  assert.doesNotMatch(html, /Your board is ready/);
+  assert.match(html, /4<\/b>|>4</);
+
+  // Everything confirmed: no badge, and the board is ready.
+  delete b.launch.guessed;
+  b.phases[1].guessed = false;
+  b.tasks.find((t) => t.id === 'T-aaa4').dateGuessed = false;
+  b.structure.connections[0].guessed = false;
+  assert.equal(PB.mappedBadge(S(b)), 0);
+  assert.match(PB.vMapped(S(b)), /Your board is ready/);
+
+  // A first map waiting for review counts its own guesses, at least 1.
+  const p = { tasks: [{ title: 'x', due: '2026-12-01', dateGuessed: true }], phases: [], launch: { date: '2027-01-01', guessed: true } };
+  assert.equal(PB.mappedBadge({ ...S(b), proposal: p }), 2);
+  assert.equal(PB.mappedBadge({ ...S(b), proposal: { tasks: [{ title: 'x' }], phases: [] } }), 1);
 });
