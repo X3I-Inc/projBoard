@@ -1,6 +1,6 @@
 {
   "name": "projboard",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "A project board for solo founders and their AI, kept current by Claude Code.",
   "license": "MIT",
   "private": true,

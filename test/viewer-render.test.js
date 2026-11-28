@@ -351,3 +351,23 @@ test('what Claude mapped: a badge and a list while guesses are open, ready only 
   assert.equal(PB.mappedBadge({ ...S(b), proposal: p }), 2);
   assert.equal(PB.mappedBadge({ ...S(b), proposal: { tasks: [{ title: 'x' }], phases: [] } }), 1);
 });
+
+test('overview tasks: the board folds, and long columns show 4 cards until opened', () => {
+  const b = board();
+  for (let i = 0; i < 6; i++) b.tasks.push(T(`T-bbb${i}`, `Extra ${i}`));
+  // Only the task board, not the phase list further down.
+  const board_ = (h) => h.slice(h.indexOf('class="cols"'), h.indexOf('</section>', h.indexOf('class="cols"')));
+  let html = PB.vOverview(S(b));
+  assert.match(html, /data-act="fold" data-id="@tasks" aria-expanded="true"/);
+  assert.match(board_(html), /Extra 2/);
+  assert.doesNotMatch(board_(html), /Extra 4/, 'backlog shows its first 4 cards');
+  assert.match(html, /data-act="colmore" data-id="backlog"[^>]*>Show 3 more</);
+
+  html = PB.vOverview(S(b, { fold: { '@more-backlog': true } }));
+  assert.match(board_(html), /Extra 5/);
+  assert.match(html, />Show fewer</);
+
+  html = PB.vOverview(S(b, { fold: { '@tasks': true } }));
+  assert.match(html, /aria-expanded="false"/);
+  assert.doesNotMatch(html, /class="cols"/);
+});
