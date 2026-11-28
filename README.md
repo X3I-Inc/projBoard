@@ -24,11 +24,10 @@ Claude keeps the board up to date while it works. Open it any time to see, in a 
 Paste this into any Claude Code session:
 
 ```
-Install the ProjBoard plugin for me. Add these two entries to ~/.claude/settings.json, merging with what's already there and changing nothing else:
-"extraKnownMarketplaces": { "projboard": { "source": { "source": "github", "repo": "X3I-Inc/projBoard" } } }
-"enabledPlugins": { "projboard@projboard": true }
-Then tell me to start a new session and type /projboard.
+Install ProjBoard: https://github.com/X3I-Inc/projBoard (follow SETUP.md)
 ```
+
+Claude reads [SETUP.md](SETUP.md), checks that you have Node and git, and turns the plugin on. Then you start a new session.
 
 Or, in the terminal:
 
@@ -87,11 +86,19 @@ You rarely need these yourself, because Claude runs them by following the rules.
 
 ## Uninstall
 
+If you installed with the pasted prompt, ask Claude:
+
+```
+Uninstall ProjBoard: https://github.com/X3I-Inc/projBoard (follow SETUP.md)
+```
+
+If you installed in the terminal:
+
 ```bash
 claude plugin uninstall projboard@projboard
 ```
 
-If you installed with the pasted prompt, also remove the two `projboard` entries from `~/.claude/settings.json`. Each project's board stays in its `.git/projboard/` folder, and the rules block stays in its `CLAUDE.md` until you delete them.
+Either way, each project's board stays in its `.git/projboard/` folder and the rules block stays in its `CLAUDE.md` until you delete them.
 
 ## Development
 
