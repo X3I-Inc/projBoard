@@ -1,0 +1,15 @@
+{
+  "name": "projboard",
+  "version": "0.1.0",
+  "description": "A project board for solo founders and their AI, kept current by Claude Code.",
+  "private": true,
+  "bin": {
+    "projboard": "bin/projboard"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
