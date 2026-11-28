@@ -38,7 +38,7 @@ test('overview: summary, first look, progress, cards, columns and phases', () =>
   assert.match(html, /2 phases · launch in 62 days/);
   assert.match(html, /<span class="big">62<\/span>/);
   assert.match(html, /<span class="guess">Guess<\/span>/);
-  assert.match(html, /9b2d4f1<\/span> “tweak README badges”/);
+  assert.match(html, /1 commit not on the board yet[\s\S]*9b2d4f1<\/span><span class="msg muted">tweak README badges/);
   assert.match(html, /Needs you/);
   assert.match(html, /Dec 5 · guess/);
   assert.match(html, /End is a guess/);
@@ -189,4 +189,68 @@ test('everything from the board is escaped', () => {
     assert.ok(!html.includes('<img'), v);
   }
   assert.ok(!PB.vTask(S(b, { task: 'T-aaa3' })).includes('<img'));
+});
+
+test('structure map: parts in rows along the connections, drags move them, picked lines stand out', () => {
+  const b = board();
+  b.structure = {
+    parts: ['launcher', 'app', 'assistant', 'search', 'model', 'data'].map((id) => ({ id, name: id })),
+    connections: [
+      { id: 'c1', from: 'launcher', verb: 'starts', to: 'app' },
+      { id: 'c2', from: 'app', verb: 'talks to', to: 'assistant' },
+      { id: 'c3', from: 'app', verb: 'talks to', to: 'search' },
+      { id: 'c4', from: 'assistant', verb: 'talks to', to: 'model' },
+      { id: 'c5', from: 'search', verb: 'reads', to: 'data', guessed: true },
+    ],
+  };
+  const g = PB.mapGeo(S(b, { view: 'structure' }));
+  const y = (id) => g.pos[id].y;
+  assert.ok(y('launcher') < y('app') && y('app') < y('assistant') && y('assistant') === y('search') && y('search') < y('model'));
+  assert.equal(y('model'), y('data'));
+  for (const id of Object.keys(g.pos)) assert.ok(g.pos[id].x - g.W / 2 >= 0 && g.pos[id].x + g.W / 2 <= 100, id);
+  assert.ok(g.pos.assistant.x < g.pos.search.x && g.pos.model.x < g.pos.data.x, 'children sit under their parents');
+
+  const E = PB.mapEdges(g);
+  assert.equal((E.svg.match(/<path/g) || []).length, 5);
+  assert.equal((E.labels.match(/map-arrow/g) || []).length, 5);
+  assert.match(E.labels, /map-label on[^>]*>starts</, 'launcher is picked first, so its line stands out');
+  assert.match(E.labels, /reads · guess/);
+
+  const moved = PB.mapGeo(S(b, { view: 'structure', pos: { model: { x: 80, y: 900 } } }));
+  assert.deepEqual(moved.pos.model, { x: 80, y: 900 });
+  assert.ok(moved.H >= 900 + 104 && moved.moved);
+  const html = PB.vStructure(S(b, { view: 'structure', pos: { model: { x: 80, y: 900 } } }));
+  assert.match(html, /data-act="mapreset"/);
+  assert.doesNotMatch(PB.vStructure(S(b, { view: 'structure' })), /data-act="mapreset"/);
+});
+
+test('timeline: phases fold, finished phases start folded, short bars put dates beside them', () => {
+  const b = board();
+  b.phases.push({ name: 'Old', start: '2026-11-01', end: '2026-11-03' });
+  b.tasks.push(T('T-aaa7', 'Old thing', { phase: 'Old', status: 'done' }));
+  let html = PB.vTimeline(S(b, { view: 'timeline' }));
+  assert.match(html, /data-act="fold" data-id="Old" aria-expanded="false"/);
+  assert.doesNotMatch(html, /Old thing/, 'a finished phase starts folded');
+  assert.match(html, /Set up Xcode/);
+  assert.match(html, /Collapse all/);
+  assert.match(html, /1 of 3 done/);
+  assert.match(html, /white-space:nowrap">Nov 1 – Nov 3<\/span>/, 'the short bar has its dates beside it');
+
+  html = PB.vTimeline(S(b, { view: 'timeline', fold: { 'Mac foundation': true, Old: false } }));
+  assert.doesNotMatch(html, /Set up Xcode/);
+  assert.match(html, /Old thing/);
+  html = PB.vTimeline(S(b, { view: 'timeline', fold: { 'Mac foundation': true, 'Mac platform': true, Old: true, 'No phase': true } }));
+  assert.match(html, /Expand all/);
+});
+
+test('since you last looked: commits not on the board show 3, then all on request', () => {
+  const b = board();
+  b.otherWork = Array.from({ length: 5 }, (_, i) => ({ sha: `abc${i}def0000`, message: `commit ${i}` }));
+  let html = PB.vOverview(S(b));
+  assert.match(html, /5 commits not on the board yet/);
+  assert.equal((html.match(/class="commit-row"/g) || []).length, 3);
+  assert.match(html, /Show all 5/);
+  html = PB.vOverview(S(b, { allCommits: true }));
+  assert.equal((html.match(/class="commit-row"/g) || []).length, 5);
+  assert.match(html, /Show fewer/);
 });

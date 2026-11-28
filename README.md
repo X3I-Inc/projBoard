@@ -4,7 +4,7 @@ A project board for solo founders who build with Claude Code.
 
 Claude keeps the board up to date while it works. Open it any time to see, in a few seconds, where the project stands: what's done, what's next, and what Claude is waiting on you for.
 
-> **Status: v0.2.0.** All of v1 is built. See [What's in v1](#whats-in-v1).
+> **Status: v0.2.1.** All of v1 is built. See [What's in v1](#whats-in-v1).
 
 ## How it works
 

@@ -242,3 +242,25 @@ test('a write while the board is locked says try again and saves nothing', async
   assert.equal(task(repo, a).answer, undefined);
   assert.ok(fs.existsSync(boardFile(repo)));
 });
+
+test('view: map positions, folded phases and dark mode are saved apart from the board', async () => {
+  const { repo } = fixture();
+  const v = await viewer(repo);
+  const before = fs.readFileSync(boardFile(repo), 'utf8');
+  assert.deepEqual((await v.state()).view, { pos: {}, fold: {} });
+
+  let r = await v.post('/api/view', {
+    pos: { app: { x: 140, y: -5 }, bad: { x: 'no' }, ok: { x: 33.33, y: 210.6 } },
+    fold: { 'Mac foundation': true, junk: 'yes' },
+    dark: true,
+  });
+  assert.equal(r.status, 200, r.body);
+  const view = (await v.state()).view;
+  assert.deepEqual(view, { pos: { app: { x: 100, y: 0 }, ok: { x: 33.3, y: 211 } }, fold: { 'Mac foundation': true }, dark: true });
+  assert.equal(fs.readFileSync(boardFile(repo), 'utf8'), before, 'the board is untouched');
+
+  r = await v.post('/api/view', { pos: {} }, { 'X-ProjBoard-Token': 'wrong' });
+  assert.equal(r.status, 403);
+  r = await v.post('/api/view', [1, 2]);
+  assert.equal(r.status, 400);
+});
