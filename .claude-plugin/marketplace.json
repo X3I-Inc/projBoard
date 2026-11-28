@@ -1,0 +1,11 @@
+{
+  "name": "projboard",
+  "owner": { "name": "X3I-Inc" },
+  "plugins": [
+    {
+      "name": "projboard",
+      "source": "./",
+      "description": "A project board for solo founders and their AI, kept current by Claude Code."
+    }
+  ]
+}
