@@ -111,13 +111,6 @@ test('add --from takes the title from the commit and clears it from Other work',
   assert.equal(listed(), false, 'sync does not bring it back');
 });
 
-test('commands for later steps say so plainly', () => {
-  const repo = makeRepo();
-  const r = cli(repo, ['edit', 'T-aaaa']);
-  assert.equal(r.code, 1);
-  assert.match(r.stderr, /isn't built yet/);
-});
-
 test('--help lists the commands', () => {
   const r = cli(makeRepo(), ['--help']);
   for (const c of ['sync', 'check', 'start', 'done', 'ask', 'answer', 'add']) {
