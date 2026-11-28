@@ -18,8 +18,9 @@ projboard init
 ```
 
 - If the shell says `projboard: command not found`, the plugin isn't loaded.
-  Tell the founder to start Claude Code with
-  `claude --plugin-dir <path to the ProjBoard repo>` and stop.
+  Tell the founder to start a new session (a plugin installed in this session
+  only loads in the next one) and check that `projboard@projboard` is enabled.
+  Then stop.
 - If it says ProjBoard needs Node 18 or newer, pass that message on as is and stop.
 - If it reports a broken projboard block in CLAUDE.md, show the founder the
   message and stop. Don't fix the markers yourself unless they ask.
