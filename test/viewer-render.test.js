@@ -254,3 +254,24 @@ test('since you last looked: commits not on the board show 3, then all on reques
   assert.equal((html.match(/class="commit-row"/g) || []).length, 5);
   assert.match(html, /Show fewer/);
 });
+
+test('animated elements carry a stable key (data-ak) so a redraw can ease them', () => {
+  const b = board();
+  b.structure = {
+    parts: [{ id: 'mac', name: 'Mac app' }, { id: 'sync', name: 'Sync' }],
+    connections: [{ id: 'c1', from: 'mac', verb: 'talks to', to: 'sync' }],
+  };
+  b.otherWork = [{ sha: 'abc1def0000', message: 'one' }];
+  const map = PB.vStructure(S(b, { part: 'mac' }));
+  for (const k of ['s:mac', 's:sync', 'l:c1', 'a:c1', 'n:c1']) assert.match(map, new RegExp(`data-ak="${k}"`));
+  const tl = PB.vTimeline(S(b, { view: 'timeline' }));
+  assert.match(tl, /data-ak="ph:Mac platform"/);
+  assert.match(tl, /data-ak="chev:Mac platform"/);
+  assert.match(tl, /data-ak="t:T-aaa2"/);
+  assert.match(PB.vOverview(S(b)), /data-ak="c:abc1def0000"/);
+  // Keys never repeat within a view.
+  for (const html of [map, tl]) {
+    const keys = html.match(/data-ak="[^"]*"/g) || [];
+    assert.equal(new Set(keys).size, keys.length);
+  }
+});

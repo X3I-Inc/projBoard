@@ -51,7 +51,7 @@ textarea:focus{outline:3px solid var(--accentSoft);border-color:var(--accent)}
 .since-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .since-row:first-child{border-top:0}
 .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);opacity:0;transition:opacity .18s ease-out,transform .18s ease-out;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .tl-row{display:grid;grid-template-columns:300px 1fr;min-height:44px;align-items:center}
 .tl-track{position:relative;height:44px}
@@ -59,6 +59,7 @@ textarea:focus{outline:3px solid var(--accentSoft);border-color:var(--accent)}
 .part{position:absolute;width:180px;box-sizing:border-box;padding:12px 14px;border-radius:14px;background:var(--surface);border:0;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;font-size:12px;line-height:1.5}
 .part{z-index:2;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .part.dragging{cursor:grabbing;z-index:3;opacity:.92}
+.part{transition:opacity .12s ease-out}
 .part-name{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .map-label{position:absolute;z-index:1;transform:translate(-50%,-50%);font-size:12px;padding:2px 8px;border-radius:8px;background:var(--surface);box-shadow:0 0 0 1px var(--line);white-space:nowrap;pointer-events:none}
 .map-label.on{font-weight:600;box-shadow:0 0 0 1.5px var(--accent)}
@@ -86,3 +87,13 @@ pre.json{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 @media (max-width:860px){.topnav{display:flex;flex-wrap:wrap;gap:4px;margin:0 auto 16px;max-width:1040px}.topnav .nav{width:auto}}
 .pick .edit input,.pick .edit select{width:auto;height:auto;margin:0;accent-color:auto}
 .theme{margin-left:auto}
+/* Motion: short and calm. Hover and press states ease; the views animate small
+   changes from viewer-client.js (see paint), because each click redraws #view. */
+.nav,.card,.tcard,.pill,.trow,.sw>summary,button.btn,button.chip{transition:background-color .15s ease-out,box-shadow .15s ease-out,border-color .15s ease-out,transform .12s ease-out}
+button.btn:not(:disabled):active,button.chip:active{transform:scale(.97)}
+.nav:active{background:var(--line2)}
+.sw[open]>.menu{animation:pb-menu .16s ease-out;transform-origin:top left}
+@keyframes pb-menu{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.pb.still,.pb.still *{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s;animation-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){.pb *,.pb *::before,.pb *::after{transition:none!important;animation:none!important}}
