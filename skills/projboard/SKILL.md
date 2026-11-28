@@ -1,6 +1,6 @@
 ---
 name: projboard
-description: Set up ProjBoard in this project (the shared board, the CLAUDE.md rules block and the .gitignore line), then add the founder's first 3-5 tasks. Use when the founder runs /projboard or asks to set up the project board.
+description: Set up ProjBoard in this project (the shared board, the CLAUDE.md rules block and the .gitignore line), then add the founder's first 3-5 tasks. Use when the founder runs /projboard or asks to set up the project board, or to open or see the board.
 argument-hint: "[optional: starting tasks, one per line or separated by ;]"
 ---
 
@@ -62,3 +62,16 @@ Tell the founder, in two or three short lines:
 - CLAUDE.md and .gitignore changed. Commit them with the next piece of work.
 - The live board is shared by every worktree of this repo, in
   `.git/projboard/board.json`.
+
+## Open the board
+
+When the founder asks to see or open the board, run:
+
+```bash
+projboard open
+```
+
+It opens a read-only page in their browser (this machine only) and prints the
+link. Show the link in case the browser didn't open. The page refreshes itself
+and stops after 30 minutes with no visits. To answer a question, the founder
+tells you in the session for now.

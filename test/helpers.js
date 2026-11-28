@@ -56,10 +56,10 @@ function commit(dir, file, content, message, { daysAgo = 0 } = {}) {
 }
 
 // Run the real CLI. Returns { code, stdout, stderr }.
-function cli(cwd, args, { input } = {}) {
+function cli(cwd, args, { input, env = {} } = {}) {
   try {
     const stdout = execFileSync(process.execPath, [BIN, ...args], {
-      cwd, encoding: 'utf8', env: GIT_ENV, input, stdio: ['pipe', 'pipe', 'pipe'],
+      cwd, encoding: 'utf8', env: { ...GIT_ENV, ...env }, input, stdio: ['pipe', 'pipe', 'pipe'],
     });
     return { code: 0, stdout, stderr: '' };
   } catch (err) {
