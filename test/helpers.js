@@ -6,7 +6,7 @@ const path = require('node:path');
 const { execFileSync, spawn } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const BIN = path.join(ROOT, 'bin', 'projboard');
+const BIN = path.join(ROOT, 'lib', 'main.js');
 
 const tmpDirs = [];
 process.on('exit', () => {

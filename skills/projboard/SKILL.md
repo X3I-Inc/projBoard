@@ -24,7 +24,7 @@ projboard init
 - If it says ProjBoard needs Node 18 or newer, pass that message on as is and stop.
 - If it reports a broken projboard block in CLAUDE.md, show the founder the
   message and stop. Don't fix the markers yourself unless they ask.
-- Otherwise show the three lines it printed.
+- Otherwise show the lines it printed. The last one says which Node ProjBoard uses.
 
 `init` is safe to run again: it never overwrites the board and only replaces
 the text between the `projboard:start` and `projboard:end` markers in CLAUDE.md.

@@ -30,7 +30,7 @@ This is the only change installing makes. It doesn't touch any project.
 
 Tell the user, in about these words:
 
-> ProjBoard is installed. Start a new session (it loads at the next start), then open a project and type `/projboard` to set up its board.
+> ProjBoard is installed. Open a **new** session in a project (a session that was already open won't have it), then type `/projboard` to set up its board. In the command list it may show as `projboard:projboard`.
 
 Don't run `/projboard` or set up a project yourself in this session. The plugin isn't loaded until the next session starts.
 

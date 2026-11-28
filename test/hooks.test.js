@@ -25,7 +25,7 @@ test('hooks.json wires both hooks to scripts that exist', () => {
   assert.deepEqual(start.matcher.split('|').sort(), ['clear', 'compact', 'resume', 'startup']);
   for (const entry of [start, cfg.hooks.Stop[0]]) {
     const cmd = entry.hooks[0].command;
-    const script = /hooks\/([\w-]+\.js)/.exec(cmd)[1];
+    const script = /run\.sh\" ([\w-]+\.js)$/.exec(cmd)[1];
     assert.ok(cmd.includes('${CLAUDE_PLUGIN_ROOT}'));
     assert.ok(fs.existsSync(path.join(ROOT, 'hooks', script)), script);
   }
@@ -110,4 +110,54 @@ test('Stop: no board, no repo, or bad input -> lets the turn end', () => {
     cwd: tmpDir(), env: GIT_ENV, input: 'not json', encoding: 'utf8',
   });
   assert.equal(out, '');
+});
+
+// --- Node finder and sh wrappers (bin/projboard, hooks/run.sh) ---
+const fsx = require('node:fs');
+const os = require('node:os');
+
+function fakeNode(dir, major) {
+  const f = path.join(dir, `node${major}`);
+  fsx.writeFileSync(f, `#!/bin/sh\necho ${major}\n`, { mode: 0o755 });
+  return f;
+}
+
+test('find-node: rejects Node older than 18, accepts 18 and newer', () => {
+  const dir = fsx.mkdtempSync(path.join(os.tmpdir(), 'pb-node-'));
+  const ok = (f) => {
+    try {
+      execFileSync('sh', ['-c', `. "${path.join(ROOT, 'lib', 'find-node.sh')}"; pb_node_ok "$1"`, 'x', f]);
+      return true;
+    } catch { return false; }
+  };
+  assert.equal(ok(fakeNode(dir, 16)), false);
+  assert.equal(ok(fakeNode(dir, 18)), true);
+  assert.equal(ok(fakeNode(dir, 26)), true);
+  assert.equal(ok(path.join(dir, 'missing')), false);
+});
+
+test('find-node: PROJBOARD_NODE wins when it is new enough', () => {
+  const out = execFileSync('sh', ['-c', `. "${path.join(ROOT, 'lib', 'find-node.sh')}"; pb_find_node`], {
+    env: { ...process.env, PROJBOARD_NODE: process.execPath }, encoding: 'utf8',
+  });
+  assert.equal(out.trim(), process.execPath);
+});
+
+test('bin/projboard runs through the sh wrapper', () => {
+  const out = execFileSync('sh', [path.join(ROOT, 'bin', 'projboard'), '--help'], { encoding: 'utf8' });
+  assert.match(out, /the one writer for this project's board/);
+});
+
+test('hooks/run.sh runs a hook with the found Node', () => {
+  const out = execFileSync('sh', [path.join(ROOT, 'hooks', 'run.sh'), 'stop.js'], {
+    input: JSON.stringify({ stop_hook_active: true }), encoding: 'utf8',
+  });
+  assert.equal(out, '');
+});
+
+test('hooks.json runs both hooks through run.sh', () => {
+  const cfg = JSON.parse(fsx.readFileSync(path.join(ROOT, 'hooks', 'hooks.json'), 'utf8'));
+  for (const ev of ['SessionStart', 'Stop']) {
+    assert.match(cfg.hooks[ev][0].hooks[0].command, /^sh "\$\{CLAUDE_PLUGIN_ROOT\}\/hooks\/run\.sh" /);
+  }
 });

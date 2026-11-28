@@ -1,12 +1,9 @@
-#!/usr/bin/env node
-'use strict';
-
-const major = Number(process.versions.node.split('.')[0]);
-if (major < 18) {
-  process.stderr.write(
-    `projboard needs Node 18 or newer (you have ${process.version}). Install it from https://nodejs.org.\n`
-  );
-  process.exit(1);
+#!/bin/sh
+# ProjBoard command. Finds a Node 18+ and runs lib/main.js with it.
+here=$(cd "$(dirname "$0")" && pwd -P)
+. "$here/../lib/find-node.sh"
+node_bin=$(pb_find_node) || {
+  echo "projboard needs Node 18 or newer, and none was found. Install it from https://nodejs.org, then start a new session." >&2
+  exit 1
 }
-
-require('../lib/cli').main(process.argv.slice(2));
+PROJBOARD_NODE="$node_bin" exec "$node_bin" "$here/../lib/main.js" "$@"
