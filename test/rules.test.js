@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { START, END, RULES_BLOCK, withRulesBlock } = require('../lib/rules');
-const { COMMANDS } = require('../lib/cli');
+const { COMMANDS, run } = require('../lib/cli');
 const { makeRepo, git, cli, boardFile, readBoardJson, addedId } = require('./helpers');
 
 const OLD_BLOCK = `${START}\n## Project board\nold rules\n${END}`;
@@ -14,8 +14,14 @@ test('the rules block names only commands that exist now', () => {
   const named = [...RULES_BLOCK.matchAll(/projboard ([a-z-]+)/g)].map((m) => m[1]);
   assert.ok(named.length > 5);
   for (const cmd of named) assert.ok(COMMANDS.includes(cmd), `rules name "${cmd}"`);
-  for (const later of ['projboard edit', 'projboard remove', 'projboard dismiss', 'projboard snapshot', '--guessed']) {
-    assert.ok(!RULES_BLOCK.includes(later), `rules mention ${later}`);
+  // Example IDs use the real format the helper makes.
+  const ids = RULES_BLOCK.match(/\bT-\w+/g);
+  assert.ok(ids.length > 0);
+  for (const id of ids) assert.match(id, /^T-[abcdefghijkmnpqrstuvwxyz23456789]{4}$/);
+  // Every flag it names exists.
+  for (const flag of ['--option', '--guessed', '--why', '--from', '--file', '--start', '--end']) {
+    assert.ok(RULES_BLOCK.includes(flag));
+    assert.match(run(['--help']), new RegExp(flag));
   }
   const help = cli(makeRepo(), ['--help']).stdout;
   for (const cmd of COMMANDS) assert.match(help, new RegExp(`projboard ${cmd}\\b`));
